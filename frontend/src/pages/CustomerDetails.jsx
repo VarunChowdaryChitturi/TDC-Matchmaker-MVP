@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 import customers from "../data/customers";
 import profiles from "../data/profiles";
@@ -14,6 +15,25 @@ function CustomerDetails() {
   const customer = customers.find(
     (c) => c.id === Number(id)
   );
+
+  const [notes, setNotes] = useState("");
+
+  useEffect(() => {
+    const savedNotes = localStorage.getItem(
+      `customer-notes-${id}`
+    );
+
+    if (savedNotes) {
+      setNotes(savedNotes);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      `customer-notes-${id}`,
+      notes
+    );
+  }, [notes, id]);
 
   if (!customer) {
     return (
@@ -64,8 +84,18 @@ function CustomerDetails() {
             </p>
 
             <p>
+              <strong>Languages:</strong>{" "}
+              {customer.languages?.join(", ")}
+            </p>
+
+            <p>
               <strong>Want Kids:</strong>{" "}
               {customer.wantKids}
+            </p>
+
+            <p>
+              <strong>Relocate:</strong>{" "}
+              {customer.openToRelocate}
             </p>
           </div>
 
@@ -81,7 +111,7 @@ function CustomerDetails() {
 
             <p>
               <strong>Income:</strong>{" "}
-              {customer.income}
+              {customer.income} LPA
             </p>
 
             <p>
@@ -93,10 +123,14 @@ function CustomerDetails() {
               <strong>Email:</strong>{" "}
               {customer.email}
             </p>
+
+            <p>
+              <strong>Education:</strong>{" "}
+              {customer.education}
+            </p>
           </div>
 
         </div>
-
       </div>
 
       <div className="bg-white rounded-2xl shadow p-6 mb-6">
@@ -106,10 +140,18 @@ function CustomerDetails() {
         </h2>
 
         <textarea
-          rows="4"
+          rows="5"
+          value={notes}
+          onChange={(e) =>
+            setNotes(e.target.value)
+          }
           placeholder="Add notes..."
           className="w-full border rounded-lg p-3"
         />
+
+        <p className="text-sm text-green-600 mt-2">
+          Notes saved automatically.
+        </p>
 
       </div>
 
@@ -124,6 +166,8 @@ function CustomerDetails() {
           {matches.map((match) => (
             <MatchCard
               key={match.id}
+              customer={customer}
+              match={match}
               name={`${match.firstName} ${match.lastName}`}
               score={match.score}
             />
@@ -132,6 +176,7 @@ function CustomerDetails() {
         </div>
 
       </div>
+
     </Layout>
   );
 }

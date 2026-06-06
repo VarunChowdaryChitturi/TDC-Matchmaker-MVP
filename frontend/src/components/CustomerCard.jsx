@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
-
+import JourneyTimeline from "../components/JourneyTimeline";
 function CustomerCard({ customer }) {
   const navigate = useNavigate();
 
@@ -40,7 +40,13 @@ function CustomerCard({ customer }) {
       <div className="mt-4">
         <StatusBadge status={customer.status} />
       </div>
+      <div className="mb-6">
+  <JourneyTimeline
+    currentStatus={customer.status}
+  />
+</div>
     </div>
+    
   );
 }
 

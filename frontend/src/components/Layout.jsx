@@ -9,31 +9,30 @@ function Layout({ children }) {
         <h1 className="text-2xl font-bold mb-10">
           💘 TDC Matchmaker
         </h1>
-
         <nav className="space-y-4">
 
-          <Link
-            to="/dashboard"
-            className="block p-2 rounded-lg hover:bg-slate-800 hover:text-pink-400 transition"
-          >
-            Dashboard
-          </Link>
+  <Link
+    to="/dashboard"
+    className="block hover:text-blue-600"
+  >
+    Dashboard
+  </Link>
 
-          <Link
-            to="/dashboard"
-            className="block p-2 rounded-lg hover:bg-slate-800 hover:text-pink-400 transition"
-          >
-            Customers
-          </Link>
+  <Link
+    to="/dashboard"
+    className="block hover:text-blue-600"
+  >
+    Customers
+  </Link>
 
-          <Link
-            to="/dashboard"
-            className="block p-2 rounded-lg hover:bg-slate-800 hover:text-pink-400 transition"
-          >
-            Matches
-          </Link>
+  <Link
+    to="/matches"
+    className="block hover:text-blue-600"
+  >
+    Matches
+  </Link>
 
-        </nav>
+</nav>
 
       </aside>
 

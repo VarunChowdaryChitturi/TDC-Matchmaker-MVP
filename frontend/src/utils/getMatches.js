@@ -1,17 +1,19 @@
-function getMatchExplanation(score) {
-  if (score >= 90) {
-    return "High Potential Match. Strong alignment in lifestyle, future goals and overall compatibility.";
-  }
+import calculateMatchScore from "./matchingAlgorithm";
 
-  if (score >= 75) {
-    return "Good Match. Several important preferences align well between both profiles.";
-  }
+function getMatches(customer, profiles) {
+  const matches = profiles
+    .map((profile) => ({
+      ...profile,
+      score: calculateMatchScore(
+        customer,
+        profile
+      ),
+    }))
+    .filter((profile) => profile.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
 
-  if (score >= 60) {
-    return "Moderate Match. There are some compatible traits worth exploring further.";
-  }
-
-  return "Basic Match. Additional review by the matchmaker is recommended.";
+  return matches;
 }
 
-export default getMatchExplanation;
+export default getMatches;

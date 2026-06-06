@@ -1,67 +1,65 @@
 function calculateMatchScore(customer, profile) {
   let score = 0;
 
-  // Male Customer Logic
-  if (customer.gender === "Male") {
-
-    if (profile.gender !== "Female") {
-      return 0;
-    }
-
-    // Younger
-    if (profile.age < customer.age) {
-      score += 25;
-    }
-
-    // Shorter
-    if (profile.height < customer.height) {
-      score += 20;
-    }
-
-    // Lower Income
-    if (profile.income < customer.income) {
-      score += 20;
-    }
-
-    // Kids Preference
-    if (
-      profile.wantKids === customer.wantKids
-    ) {
-      score += 35;
-    }
+  // Opposite gender matching
+  if (customer.gender === profile.gender) {
+    return 0;
   }
 
-  // Female Customer Logic
-  else {
+  // Age Compatibility
+  const ageDifference = Math.abs(
+    customer.age - profile.age
+  );
 
-    if (profile.gender !== "Male") {
-      return 0;
-    }
+  if (ageDifference <= 3) {
+    score += 20;
+  } else if (ageDifference <= 5) {
+    score += 10;
+  }
 
-    if (
-      profile.openToRelocate ===
-      customer.openToRelocate
-    ) {
-      score += 25;
-    }
+  // Children Preference
+  if (
+    customer.wantKids === profile.wantKids
+  ) {
+    score += 25;
+  }
 
-    if (
-      profile.wantKids === customer.wantKids
-    ) {
-      score += 30;
-    }
+  // Relocation Preference
+  if (
+    customer.openToRelocate ===
+    profile.openToRelocate
+  ) {
+    score += 15;
+  }
 
-    if (
-      profile.city === customer.city
-    ) {
-      score += 20;
-    }
+  // Language Compatibility
+  if (
+    customer.languages?.some((lang) =>
+      profile.languages?.includes(lang)
+    )
+  ) {
+    score += 15;
+  }
 
-    if (
-      profile.company === customer.company
-    ) {
-      score += 25;
-    }
+  // Religion Compatibility
+  if (
+    customer.religion === profile.religion
+  ) {
+    score += 10;
+  }
+
+  // Same City
+  if (
+    customer.city === profile.city
+  ) {
+    score += 10;
+  }
+
+  // Education Compatibility
+  if (
+    customer.education === profile.education
+  ) {
+    score += 5;
   }
 
   return score;
