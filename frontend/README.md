@@ -3,8 +3,10 @@
 Internal matchmaking dashboard built for The Date Crew Full Stack Developer Internship assignment.
 
 ## Live Demo
+https://tdc-matchmaker-mvp-one.vercel.app/
 
-Deployed on Vercel.
+GitHub Repository:
+https://github.com/VarunChowdaryChitturi/TDC-Matchmaker-MVP.git
 
 ## Features
 
